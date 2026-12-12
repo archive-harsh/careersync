@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: Georgia, Cambria, "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #181B26;
+    color: #F4F4F0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #D4A15A;
+    color: #181B26;
+  }
+
+  /* Print styles for resume */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+
+    .resume-page {
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 0.5in !important;
+      max-width: none !important;
+      page-break-after: always;
+    }
+
+    .resume-page:last-child {
+      page-break-after: auto;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-careersync-red hover:bg-careersync-redHover text-white font-serif font-bold py-3 px-6 rounded transition-all shadow-lg active:translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-careersync-green hover:bg-careersync-greenHover text-white font-serif font-bold py-3 px-6 rounded transition-all shadow-md active:translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply bg-careersync-card text-careersync-textMuted hover:text-white border border-careersync-borderLight px-4 py-2 rounded font-serif text-sm transition-colors;
+  }
+
+  .input-field {
+    @apply w-full bg-careersync-bg text-careersync-text border border-careersync-borderLight rounded-none border-b-2 px-4 py-3 focus:outline-none focus:border-careersync-accent placeholder-careersync-textDim font-mono text-sm transition-colors;
+  }
+
+  .card {
+    @apply bg-careersync-card border border-careersync-border rounded-lg p-6;
+  }
+
+  .section-header {
+    @apply text-xs font-bold text-careersync-text uppercase tracking-wider mb-2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
